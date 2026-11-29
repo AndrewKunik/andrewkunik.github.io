@@ -45,7 +45,20 @@
  nav a:hover {
    background: rgba(255,255,255,0.3);
  }
- section { padding: 2rem; }
+ nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+ nav a { margin: 0; }
+ section { padding: 2rem; max-width: 1000px; margin: 0 auto; }
+ .tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 1rem; }
+ .tool-card {
+   display: flex; flex-direction: column; align-items: center; justify-content: center;
+   gap: 0.6rem; padding: 1.25rem 0.75rem; text-align: center;
+   border: 1px solid #ddd; border-radius: 12px; background: #fafafa;
+   color: #222; text-decoration: none;
+   transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+ }
+ .tool-card:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0,0,0,0.12); border-color: #2a6; }
+ .tool-icon { font-size: 2.2rem; line-height: 1; }
+ .tool-name { font-size: 0.95rem; font-weight: bold; }
  .slideshow-container { position: relative; max-width: 800px; margin: auto; }
  .slides { display: none; }
  .prev, .next {
@@ -55,6 +68,10 @@
  background-color: rgba(0,0,0,0.5);
  }
  .next { right: 0; border-radius: 3px 0 0 3px; }
+ .slides img { width: 100%; max-height: 600px; object-fit: contain; background: #111; display: block; }
+ .caption { text-align: center; padding: 0.5rem; font-size: 0.95rem; color: #333; }
+ .caption a { color: #2a6; }
+ .caption small { display: block; color: #777; margin-top: 0.25rem; }
  footer { background: #333; color: white; text-align: center; padding: 1rem; margin-top: 2rem; }
  </style>
 </head>
@@ -65,16 +82,8 @@
  <nav>
  <a href="#about">About</a>
  <a href="#gallery">Gallery</a>
+ <a href="#tools">Tools</a>
  <a href="#contact">Contact</a>
- <a href="inat-tool.html">iNat Tool</a>
- <a href="genbank-extractor.html">Fasta to Genbank metadata</a>
- <a href="fasta-processor.html">Fasta merger and deduplicator</a>
- <a href="genbank-uploader.html">Easy Genbank Upload</a> 
- <a href="primer-counter.html">Primer Volume Counter</a>
- <a href="Fungal-morphometrics.html">Description template microscopy stats calculator</a>
-  
-  
- <a href="sequence-namer-for-trees.html">Sequence Namer for Trees</a>
  </nav>
  </header>
 
@@ -86,24 +95,29 @@
  <section id="gallery">
  <h2>Gallery</h2>
  <div class="slideshow-container">
- <div class="slides">
- <img src="img1.jpg" alt="Gallery image 1" style="width:100%">
- </div>
- <div class="slides">
- <img src="img2.jpg" alt="Gallery image 2" style="width:100%">
- </div>
- <div class="slides">
- <img src="img3.jpg" alt="Gallery image 3" style="width:100%">
- </div>
+ <div id="slides-holder"><p style="text-align:center">Loading photos from iNaturalist…</p></div>
 
  <a class="prev" aria-label="Previous slide" onclick="plusSlides(-1)">&#10094;</a>
  <a class="next" aria-label="Next slide" onclick="plusSlides(1)">&#10095;</a>
  </div>
  </section>
 
+ <section id="tools">
+ <h2>Tools</h2>
+ <div class="tool-grid">
+   <a class="tool-card" href="inat-tool.html"><span class="tool-icon">🍄</span><span class="tool-name">iNat Tool</span></a>
+   <a class="tool-card" href="genbank-extractor.html"><span class="tool-icon">🧬</span><span class="tool-name">FASTA to GenBank Metadata</span></a>
+   <a class="tool-card" href="fasta-processor.html"><span class="tool-icon">🔗</span><span class="tool-name">FASTA Merger &amp; Deduplicator</span></a>
+   <a class="tool-card" href="genbank-uploader.html"><span class="tool-icon">📤</span><span class="tool-name">Easy GenBank Upload</span></a>
+   <a class="tool-card" href="primer-counter.html"><span class="tool-icon">🧪</span><span class="tool-name">Primer Volume Counter</span></a>
+   <a class="tool-card" href="Fungal-morphometrics.html"><span class="tool-icon">🔬</span><span class="tool-name">Microscopy Stats &amp; Description Template</span></a>
+   <a class="tool-card" href="sequence-namer-for-trees.html"><span class="tool-icon">🌳</span><span class="tool-name">Sequence Namer for Trees</span></a>
+ </div>
+ </section>
+
  <section id="contact">
  <h2>Contact</h2>
- <p>Email: <a href="mailto:andrewkunik@gmail.com">akunik@mgh.harvard.edu</a></p>
+ <p>Email: <a href="mailto:akunik@mgh.harvard.edu">akunik@mgh.harvard.edu</a></p>
  <p><a href="https://github.com/andrewkunik">GitHub</a> <p><a href="https://www.inaturalist.org/people/andrewkunik">iNaturalist</a>
  </section>
 
@@ -112,24 +126,64 @@
  </footer>
 
  <script>
+ // To add more photos, just add the observation number to this list.
+ const INAT_OBSERVATION_IDS = [303997652, 303997635, 302696533, 302696450];
+
  let slideIndex = 0;
- showSlides();
 
- function plusSlides(n) {
- slideIndex += n - 1; // adjust index so showSlides increments properly
- showSlides();
+ function plusSlides(n) { showSlide(slideIndex + n); }
+
+ function showSlide(i) {
+   const slides = document.getElementsByClassName("slides");
+   if (!slides.length) return;
+   slideIndex = (i + slides.length) % slides.length;
+   for (let s of slides) s.style.display = "none";
+   slides[slideIndex].style.display = "block";
  }
 
- function showSlides() {
- let slides = document.getElementsByClassName("slides");
- for (let i = 0; i < slides.length; i++) {
- slides[i].style.display = "none";
+ async function loadInatGallery() {
+   const holder = document.getElementById("slides-holder");
+   try {
+     const res = await fetch("https://api.inaturalist.org/v1/observations?per_page=200&id=" + INAT_OBSERVATION_IDS.join(","));
+     const data = await res.json();
+     // keep the order of the list above
+     const byId = Object.fromEntries(data.results.map(o => [o.id, o]));
+     holder.innerHTML = "";
+     for (const id of INAT_OBSERVATION_IDS) {
+       const obs = byId[id];
+       if (!obs) continue;
+       const sci = obs.taxon ? obs.taxon.name : "Unidentified";
+       const common = obs.taxon && obs.taxon.preferred_common_name ? " (" + obs.taxon.preferred_common_name + ")" : "";
+       for (const photo of obs.photos) {
+         const div = document.createElement("div");
+         div.className = "slides";
+         const img = document.createElement("img");
+         img.src = photo.url.replace("/square.", "/large.");
+         img.alt = sci + common;
+         img.loading = "lazy";
+         const cap = document.createElement("div");
+         cap.className = "caption";
+         const link = document.createElement("a");
+         link.href = obs.uri;
+         link.target = "_blank";
+         link.rel = "noopener";
+         link.innerHTML = "<em></em>";
+         link.firstChild.textContent = sci;
+         link.append(common);
+         const credit = document.createElement("small");
+         credit.textContent = (obs.place_guess ? obs.place_guess + " · " : "") + (photo.attribution || "");
+         cap.append(link, credit);
+         div.append(img, cap);
+         holder.append(div);
+       }
+     }
+     showSlide(0);
+   } catch (e) {
+     holder.innerHTML = '<p style="text-align:center">Couldn\'t load photos right now — see them on <a href="https://www.inaturalist.org/people/andrewkunik">iNaturalist</a>.</p>';
+   }
  }
- slideIndex++;
- if (slideIndex > slides.length) { slideIndex = 1; }
- if (slideIndex < 1) { slideIndex = slides.length; }
- slides[slideIndex-1].style.display = "block";
- }
+
+ loadInatGallery();
  </script>
 </body>
 </html>
