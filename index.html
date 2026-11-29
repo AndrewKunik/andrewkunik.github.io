@@ -154,7 +154,7 @@
        if (!obs) continue;
        const sci = obs.taxon ? obs.taxon.name : "Unidentified";
        const common = obs.taxon && obs.taxon.preferred_common_name ? " (" + obs.taxon.preferred_common_name + ")" : "";
-       for (const photo of obs.photos) {
+       for (const photo of obs.photos.slice(0, 1)) {
          const div = document.createElement("div");
          div.className = "slides";
          const img = document.createElement("img");
