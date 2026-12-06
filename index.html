@@ -7,7 +7,8 @@
  <title>Andrew Kunik</title>
  <link rel="icon" href="favicon.ico" type="image/x-icon">
  <style>
- body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+ button, input, select, textarea { font-family: inherit; }
+ body { font-family: "Times New Roman", Times, serif; margin: 0; padding: 0; }
  header { 
    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('aleinabductionpipette.jpg');
    background-size: cover;
@@ -57,7 +58,41 @@
    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
  }
  .tool-card:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0,0,0,0.12); border-color: #2a6; }
- .tool-icon { font-size: 2.2rem; line-height: 1; }
+ .tool-icon {
+   width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center;
+   background: #e8f3ec; color: #1f6b45; transition: background 0.15s ease, color 0.15s ease;
+ }
+ .tool-icon svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+ .tool-card:hover .tool-icon { background: #1f6b45; color: #fff; }
+
+ /* Publications */
+ .pub-group { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; color: #1f6b45; margin: 1.75rem 0 0.5rem; border-bottom: 1px solid #e3e3e3; padding-bottom: 0.4rem; }
+ .pub-list { list-style: none; margin: 0; padding: 0; }
+ .pub-list li { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1rem; padding: 0.7rem 0; line-height: 1.5; }
+ .pub-list li + li { border-top: 1px dashed #eee; }
+ .pub-year { color: #888; font-size: 0.9rem; padding-top: 0.1rem; }
+ .pub-small li { font-size: 0.92rem; }
+ .pub-link {
+   display: inline-block; margin-left: 0.4rem; padding: 0.05rem 0.5rem; font-size: 0.75rem; font-weight: bold;
+   color: #1f6b45; border: 1px solid #1f6b45; border-radius: 999px; text-decoration: none; vertical-align: 1px;
+ }
+ .pub-link:hover { background: #1f6b45; color: #fff; }
+ @media (max-width: 600px) { .pub-list li { grid-template-columns: 1fr; gap: 0.2rem; } }
+
+ /* Media */
+ .media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+ .media-card {
+   display: flex; flex-direction: column; padding: 1.25rem 1.25rem 1rem; border: 1px solid #ddd;
+   border-top: 4px solid #1f6b45; border-radius: 10px; background: #fff; color: #222; text-decoration: none;
+   transition: transform 0.15s ease, box-shadow 0.15s ease;
+ }
+ .media-card.wide { grid-column: 1 / -1; background: #f3f8f5; }
+ .media-card:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0,0,0,0.12); }
+ .media-outlet { font-family: "Times New Roman", Times, serif; font-size: 1.35rem; font-weight: bold; margin: 0; }
+ .media-meta { font-size: 0.8rem; color: #777; margin: 0.25rem 0 0.75rem; }
+ .media-headline { font-size: 0.98rem; line-height: 1.4; margin: 0 0 0.75rem; flex: 1; }
+ .media-tags { font-size: 0.78rem; color: #1f6b45; margin: 0 0 0.6rem; }
+ .media-read { font-size: 0.85rem; font-weight: bold; color: #1f6b45; }
  .tool-name { font-size: 0.95rem; font-weight: bold; }
  .slideshow-container { position: relative; max-width: 800px; margin: auto; }
  .slides { display: none; }
@@ -81,8 +116,10 @@
  <p></p>
  <nav>
  <a href="#about">About</a>
- <a href="#gallery">Gallery</a>
  <a href="#tools">Tools</a>
+ <a href="#media">Media</a>
+ <a href="#gallery">Gallery</a>
+ <a href="#publications">Publications</a>
  <a href="#contact">Contact</a>
  </nav>
  </header>
@@ -90,6 +127,76 @@
  <section id="about">
  <h2>About Me</h2>
  <p>Andrew Kunik's research has explored fungal biodiversity, chemical evolution, and bioactive natural products. He trained in mycology under Dr. Matthew E. Smith at the University of Florida, conducting fieldwork in the southeastern United States, Puerto Rico, and the Peruvian Amazon. His recent research, published in Current Biology, uncovered the first known mushroom species to co-produce psilocybin and amatoxins, nicknamed the "dark magic mushroom," and revealed an unexpected evolutionary history of psilocybin biosynthesis in the genus Galerina. In his research on the fungal genus Gymnopilus, colloquially known as "laughing gyms," he developed molecular techniques to recover degraded DNA from historical herbarium specimens, enabling him to revise the genus's taxonomy and describe new species. Kunik is currently a postbaccalaureate researcher in Dr. Stephen Haggarty's laboratory at Massachusetts General Hospital/Harvard Medical School, where he is studying chemical neurobiology and investigating the biological activities of natural products. </p>
+ </section>
+
+ <section id="tools">
+ <h2>Tools</h2>
+ <div class="tool-grid">
+   <a class="tool-card" href="inat-tool.html"><span class="tool-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/></svg></span><span class="tool-name">iNat Tool</span></a>
+   <a class="tool-card" href="genbank-extractor.html"><span class="tool-icon"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span><span class="tool-name">FASTA to GenBank Metadata</span></a>
+   <a class="tool-card" href="fasta-processor.html"><span class="tool-icon"><svg viewBox="0 0 24 24"><path d="M6 4v5a4 4 0 0 0 4 4h4a4 4 0 0 1 4 4v3"/><path d="M18 4v5a4 4 0 0 1-4 4"/><path d="M15 17l3 3 3-3"/></svg></span><span class="tool-name">FASTA Merger &amp; Deduplicator</span></a>
+   <a class="tool-card" href="genbank-uploader.html"><span class="tool-icon"><svg viewBox="0 0 24 24"><path d="M12 15V4"/><path d="M7 9l5-5 5 5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></span><span class="tool-name">Easy GenBank Upload</span></a>
+   <a class="tool-card" href="primer-counter.html"><span class="tool-icon"><svg viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6L5 18a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3"/><path d="M7.5 14h9"/></svg></span><span class="tool-name">Primer Volume Counter</span></a>
+   <a class="tool-card" href="Fungal-morphometrics.html"><span class="tool-icon"><svg viewBox="0 0 24 24"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg></span><span class="tool-name">Microscopy Stats &amp; Description Template</span></a>
+   <a class="tool-card" href="sequence-namer-for-trees.html"><span class="tool-icon"><svg viewBox="0 0 24 24"><path d="M4 12h5"/><path d="M9 6v12"/><path d="M9 6h5M9 18h5"/><path d="M14 3v6M14 15v6"/><path d="M14 3h6M14 9h6M14 15h6M14 21h6"/></svg></span><span class="tool-name">Sequence Namer for Trees</span></a>
+ </div>
+ </section>
+
+ <section id="media">
+ <h2>Selected Media Appearances</h2>
+
+ <div class="media-grid">
+   <a class="media-card wide" href="https://www.nature.com/articles/d41586-026-03639-2" target="_blank" rel="noopener">
+     <p class="media-outlet">Nature</p>
+     <p class="media-meta">Research Highlight · Nov 12, 2026</p>
+     <p class="media-headline">Highlight of the Current Biology study on the first mushroom found to make both psilocybin and amatoxins.</p>
+     <p class="media-tags">Research &amp; photography featured</p>
+     <span class="media-read">Read article &rarr;</span>
+   </a>
+   <a class="media-card" href="https://www.sciencenews.org/article/dark-magic-mushroom-psilocybin-amatoxin" target="_blank" rel="noopener">
+     <p class="media-outlet">Science News</p>
+     <p class="media-meta">Nov 11, 2026</p>
+     <p class="media-headline">This magic mushroom can kill</p>
+     <p class="media-tags">Interview · research · photographs</p>
+     <span class="media-read">Read article &rarr;</span>
+   </a>
+   <a class="media-card" href="https://gizmodo.com/mushrooms-tend-to-be-deadly-or-trippy-this-one-is-both-2000838289" target="_blank" rel="noopener">
+     <p class="media-outlet">Gizmodo</p>
+     <p class="media-meta">Nov 11, 2026</p>
+     <p class="media-headline">Mushrooms tend to be deadly or trippy. This one is both</p>
+     <p class="media-tags">Interview · research · photographs</p>
+     <span class="media-read">Read article &rarr;</span>
+   </a>
+   <a class="media-card" href="https://www.smithsonianmag.com/smart-news/this-tiny-unassuming-fungus-is-a-dark-magic-mushroom-the-first-found-to-contain-both-psychedelic-compounds-and-deadly-toxins-180989885/" target="_blank" rel="noopener">
+     <p class="media-outlet">Smithsonian Magazine</p>
+     <p class="media-meta">Nov 17, 2026</p>
+     <p class="media-headline">This tiny, unassuming fungus is a &lsquo;dark magic mushroom&rsquo;</p>
+     <p class="media-tags">Research · quotations · photographs</p>
+     <span class="media-read">Read article &rarr;</span>
+   </a>
+   <a class="media-card" href="https://www.discoverwildlife.com/plant-facts/fungi/galerina-indica-florida" target="_blank" rel="noopener">
+     <p class="media-outlet">BBC Wildlife</p>
+     <p class="media-meta">Nov 25, 2026</p>
+     <p class="media-headline">Scientists discover &lsquo;dark magic&rsquo; mushroom in Florida, the first both toxic and psychedelic</p>
+     <p class="media-tags">Interview · research · photographs</p>
+     <span class="media-read">Read article &rarr;</span>
+   </a>
+   <a class="media-card" href="https://www.livescience.com/chemistry/floridas-dark-magic-mushrooms-have-a-deadly-combination-of-chemicals-never-seen-before" target="_blank" rel="noopener">
+     <p class="media-outlet">Live Science</p>
+     <p class="media-meta">Nov 11, 2026</p>
+     <p class="media-headline">Florida's &lsquo;dark magic&rsquo; mushrooms have a deadly combination of chemicals never seen before</p>
+     <p class="media-tags">Interview · research · photographs</p>
+     <span class="media-read">Read article &rarr;</span>
+   </a>
+   <a class="media-card" href="https://www.popsci.com/environment/dark-magic-mushroom-discovery-florida/" target="_blank" rel="noopener">
+     <p class="media-outlet">Popular Science</p>
+     <p class="media-meta">Nov 12, 2026</p>
+     <p class="media-headline">World's first &lsquo;dark magic mushroom&rsquo; discovered in Florida</p>
+     <p class="media-tags">Research · field photography</p>
+     <span class="media-read">Read article &rarr;</span>
+   </a>
+ </div>
+ <p style="margin-top:1rem;font-size:0.9rem"><a href="https://universityofflorida.altmetric.com/details/208006045/news" target="_blank" rel="noopener" style="color:#1f6b45">See all news coverage &rarr;</a></p>
  </section>
 
  <section id="gallery">
@@ -102,17 +209,55 @@
  </div>
  </section>
 
- <section id="tools">
- <h2>Tools</h2>
- <div class="tool-grid">
-   <a class="tool-card" href="inat-tool.html"><span class="tool-icon">🍄</span><span class="tool-name">iNat Tool</span></a>
-   <a class="tool-card" href="genbank-extractor.html"><span class="tool-icon">🧬</span><span class="tool-name">FASTA to GenBank Metadata</span></a>
-   <a class="tool-card" href="fasta-processor.html"><span class="tool-icon">🔗</span><span class="tool-name">FASTA Merger &amp; Deduplicator</span></a>
-   <a class="tool-card" href="genbank-uploader.html"><span class="tool-icon">📤</span><span class="tool-name">Easy GenBank Upload</span></a>
-   <a class="tool-card" href="primer-counter.html"><span class="tool-icon">🧪</span><span class="tool-name">Primer Volume Counter</span></a>
-   <a class="tool-card" href="Fungal-morphometrics.html"><span class="tool-icon">🔬</span><span class="tool-name">Microscopy Stats &amp; Description Template</span></a>
-   <a class="tool-card" href="sequence-namer-for-trees.html"><span class="tool-icon">🌳</span><span class="tool-name">Sequence Namer for Trees</span></a>
- </div>
+ <section id="publications">
+ <h2>Publications</h2>
+
+ <h3 class="pub-group">Peer-reviewed</h3>
+ <ol class="pub-list">
+   <li>
+     <span class="pub-year">2026</span>
+     <div><b>Kunik, A. R.</b>, Christopher, M. W., Lemmond, B., Dentinger, B. T. M., Slot, J., Garrett, T. J., &amp; Smith, M. E. The &ldquo;dark magic mushroom&rdquo; co-produces amatoxins and psilocybin. <i>Current Biology</i>.
+     <a class="pub-link" href="https://doi.org/10.1016/j.cub.2026.10.041" target="_blank" rel="noopener">DOI</a></div>
+   </li>
+   <li>
+     <span class="pub-year">2021</span>
+     <div>Askey, B. C., Liu, D., Rubin, G. M., <b>Kunik, A. R.</b>, Song, Y. H., Ding, Y., &amp; Kim, J. Metabolite profiling reveals organ-specific flavone accumulation in <i>Scutellaria</i> and identifies a scutellarin isomer isoscutellarein 8-<i>O</i>-&beta;-glucuronopyranoside. <i>Plant Direct</i>, 5(12), e372.
+     <a class="pub-link" href="https://doi.org/10.1002/pld3.372" target="_blank" rel="noopener">DOI</a></div>
+   </li>
+ </ol>
+
+ <h3 class="pub-group">Preprints &amp; protocols</h3>
+ <ol class="pub-list">
+   <li>
+     <span class="pub-year">2026</span>
+     <div><b>Kunik, A. R.</b>, &amp; Smith, M. E. Intra-spacer ITS primers to amplify low-quality DNA templates from Basidiomycota macrofungi. Preprint, <i>Zenodo</i>.
+     <a class="pub-link" href="https://doi.org/10.5281/zenodo.24709111" target="_blank" rel="noopener">DOI</a></div>
+   </li>
+   <li>
+     <span class="pub-year">2026</span>
+     <div><b>Kunik, A. R.</b>, &amp; Smith, M. E. Historic fungal museum specimen DNA recovery: A modified E.Z.N.A.&reg; HP Plant &amp; Fungal DNA Kit protocol for herbarium fungi v1. <i>protocols.io</i>.
+     <a class="pub-link" href="https://doi.org/10.17504/protocols.io.ewov1e9bogr2/v1" target="_blank" rel="noopener">DOI</a></div>
+   </li>
+ </ol>
+
+ <h3 class="pub-group">Conference abstracts</h3>
+ <ol class="pub-list pub-small">
+   <li>
+     <span class="pub-year">2026</span>
+     <div><b>Kunik, A. R.</b>, &amp; Smith, M. <i>Gymnopilus</i> in the Americas: Historic type DNA and greenhouse cultivation untangle a confounding taxonomic legacy. Mycological Society of America Annual Meeting, Abstract Book, p. 42.
+     <a class="pub-link" href="https://msafungi.org/wp-content/uploads/2026/07/MSA-2026-Abstract-Book-v4-2.pdf#page=42" target="_blank" rel="noopener">PDF</a></div>
+   </li>
+   <li>
+     <span class="pub-year">2025</span>
+     <div><b>Kunik, A. R.</b>, &amp; Vendrame, W. Optimizing in vitro methodologies through literature-derived data synthesis: Case studies in sugarcane (<i>Saccharum officinarum</i>) and mango (<i>Mangifera indica</i>). Florida State Horticultural Society, Abstract K-4.
+     <a class="pub-link" href="https://www.fshs.org/assets/2025Conference/2025%20Book%20of%20Abstracts.pdf#page=52" target="_blank" rel="noopener">PDF</a></div>
+   </li>
+   <li>
+     <span class="pub-year">2021</span>
+     <div><b>Kunik, A.</b>, Askey, B., &amp; Kim, J. The impact of light intensity on organ-specific metabolite profiles in <i>Scutellaria</i>. Southern Section ASPB, Abstract P16.
+     <a class="pub-link" href="https://southern.aspb.org/wp-content/uploads/2021/04/Abstract-book-2021-SS-ASPB-meeting.pdf#page=81" target="_blank" rel="noopener">PDF</a></div>
+   </li>
+ </ol>
  </section>
 
  <section id="contact">
@@ -122,7 +267,7 @@
  </section>
 
  <footer>
- <p>&copy; 2025 Andrew Kunik</p>
+ <p>&copy; 2026 Andrew Kunik</p>
  </footer>
 
  <script>
